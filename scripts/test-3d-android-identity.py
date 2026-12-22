@@ -1,13 +1,13 @@
-"""Guard against 3D Android releases overwriting the original 2D installation."""
+"""Keep G+ separate from the standard Breakwing app, signing key and media."""
 
 import re
 from pathlib import Path
 from struct import unpack
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "com.zukito.spaceimpactdefender3d"
-APP_NAME = "Breakwing"
-MEDIA_URL = "https://github.com/zukito1411/Breakwing/releases/download/android-3d-assets-v2/"
+APP_ID = "com.zukito.spaceimpactdefender3d.gplus"
+APP_NAME = "BreakwingG+"
+MEDIA_URL = "https://github.com/zukito1411/Breakwing-Original/releases/download/android-3d-assets-v2/"
 
 def source(name: str) -> str:
     return (ROOT / name).read_text(encoding="utf-8")
@@ -23,14 +23,15 @@ verify = source(".github/workflows/verify.yml")
 assert f"appId: '{APP_ID}'" in capacitor
 assert f"appName: '{APP_NAME}'" in capacitor
 assert f'applicationId "{APP_ID}"' in gradle
-assert "Breakwing-${variant.name}.apk" in gradle
+assert "BreakwingG+-${variant.name}.apk" in gradle
 assert f'<string name="app_name">{APP_NAME}</string>' in labels
 assert f'<string name="package_name">{APP_ID}</string>' in labels
 assert f'<string name="custom_url_scheme">{APP_ID}</string>' in labels
 assert f'<string name="title_activity_main">{APP_NAME}</string>' in labels
-assert 'VAULT_TAG="space-impact-3d-private-signing-vault-v1"' in workflow
-assert 'VAULT_ASSET="SpaceImpactDefenders3D-private-signing-vault-v1.tar.gz"' in workflow
-assert 'INSTALLED_CERT="9189cd4fe6076d0aea65dc8077f3f323c72d1c93ead256bb5d10a7255f3fbd41"' in workflow
+assert "secrets.GPLUS_KEYSTORE_BASE64" in workflow
+assert "secrets.GPLUS_KEYSTORE_PASSWORD" in workflow
+assert 'INSTALLED_CERT: "ad2d1700cdbce2259d6c8c8f2ea6d9a04ea807b4365b44da3555100d229ad3a3"' in workflow
+assert '"$EXPECTED_CERT" != "$INSTALLED_CERT"' in workflow
 assert '"$ACTUAL_CERT" != "$INSTALLED_CERT"' in workflow
 assert 'keytool -genkeypair' not in workflow
 for density, side in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
@@ -44,23 +45,20 @@ assert release_actions <= {"create", "download", "list", "upload", "view"}, rele
 assert "--clobber" not in workflow
 assert "--cleanup-tag" not in workflow
 assert MEDIA_URL in native_assets
-assert "Breakwing/releases/download/{RELEASE}/" in packager
+assert "Breakwing-Original/releases/download/{RELEASE}/" in packager
 assert 'RELEASE = "android-3d-assets-v2"' in packager
 assert '"game-assets-v1"' in native_assets  # Keep installed, hash-addressed media across release tags.
-assert "Breakwing-release.apk" in workflow
-assert "Breakwing-release.apk" in verify
+assert "BreakwingG+-release.apk" in workflow
+assert "BreakwingG+-release.apk" in verify
 assert 'TAG="android-3d-v${GITHUB_RUN_NUMBER}"' in workflow
-assert "com.zukito.spaceimpactdefender3d" in workflow
-assert "publish-itch-android:" in workflow
-assert 'target="zukiaoki/breakwing:$ITCH_ANDROID_CHANNEL"' in workflow
-build_job, itch_job = workflow.split("  publish-itch-android:", 1)
-artifact_name = "name: Breakwing-APK-${{ github.run_number }}"
-assert artifact_name in build_job and artifact_name in itch_job
-assert "actions/download-artifact@v4" in itch_job
-assert "gh release download" not in itch_job
-assert 'if (( newest > GITHUB_RUN_NUMBER )); then' in itch_job
-assert 'Breakwing-v${GITHUB_RUN_NUMBER}-release.apk' in workflow
-assert 'Breakwing-release.apk' in workflow
-assert 'secrets.BUTLER_API_KEY' in workflow
+assert f"package: name='{APP_ID}'" in workflow and f"package: name='{APP_ID}'" in verify
+assert f"application-label:'{APP_NAME}'" in workflow
+assert "    branches:\n      - main\n    paths:" in workflow
+assert "if: github.ref == 'refs/heads/main'" in workflow
+assert "nightly" not in workflow.lower()
+assert 'BreakwingG+-v${GITHUB_RUN_NUMBER}-release.apk' in workflow
+assert 'BreakwingG+ Android 1.0.${GITHUB_RUN_NUMBER}' in workflow
+assert "publish-itch-android:" not in workflow
+assert "VAULT_TAG" not in workflow
 assert "space-defenders-impact/releases/" not in native_assets
-print("Verified Breakwing Android ID, certificate guard, icons, media host, APK and itch.io configuration")
+print("Verified BreakwingG+ Android ID, certificate guard, icons, media host and APK release")

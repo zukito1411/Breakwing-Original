@@ -1,6 +1,8 @@
-# Breakwing
+# BreakwingG+
 
-[Play in your browser](https://zukito1411.github.io/Breakwing/) · [Download for Android](https://zukiaoki.itch.io/breakwing)
+[Play in your browser](https://zukito1411.github.io/Breakwing-Original/) · [Download for Android](https://github.com/zukito1411/Breakwing-Original/releases/latest)
+
+BreakwingG+ preserves the original models and installs alongside Breakwing on Android. Each app keeps separate saves.
 
 Breakwing is a 3D space shooter. Fly a fighter or a mech in **The Pelagic Front**, survive Endless Mode, or take on the Boss Rush. Co-op supports Same Wi-Fi play, Online Co-op, and a shared screen.
 
