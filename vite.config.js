@@ -37,8 +37,8 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['pwa-192x192.png', 'pwa-512x512.png', 'apple-touch-icon.png'],
             manifest: {
-                name: 'Breakwing',
-                short_name: 'Breakwing',
+                name: 'BreakwingG+',
+                short_name: 'BreakwingG+',
                 description: 'Launch from a carrier, fly a fighter or a mech, and defend Pelagic solo or with a wingman.',
                 theme_color: '#050816',
                 background_color: '#050816',
@@ -58,7 +58,7 @@ export default defineConfig({
                         type: 'image/png',
                     },
                     {
-                        src: 'pwa-512x512.png',
+                        src: 'pwa-maskable-512x512.png',
                         sizes: '512x512',
                         type: 'image/png',
                         purpose: 'maskable',

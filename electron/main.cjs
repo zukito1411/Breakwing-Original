@@ -19,7 +19,7 @@ function createMainWindow() {
     height: 768,
     minWidth: 960,
     minHeight: 600,
-    title: 'Breakwing',
+    title: 'BreakwingG+',
     backgroundColor: '#050816',
     autoHideMenuBar: true,
     icon: resolveAppPath('dist', 'pwa-512x512.png'),

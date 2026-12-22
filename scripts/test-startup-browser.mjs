@@ -136,7 +136,7 @@ try{
      assert.ok(dock.every(box => box.x >= navBounds.x - .5 &&
        box.x + box.width <= navBounds.x + navBounds.width + .5),
        `Shortcut buttons spill outside the dock at ${width}×${height}`)
-     const logo = story.getByRole('heading', { name: 'Breakwing', exact: true })
+     const logo = story.getByRole('heading', { name: 'BreakwingG+', exact: true })
      await logo.locator('img').evaluate(image => image.decode())
      const wordmark = await logo.boundingBox()
      assert.ok(wordmark.width > 150 && wordmark.x >= 0 && wordmark.x + wordmark.width <= width)

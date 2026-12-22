@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Export the checked-in Breakwing master at each target device density.
+# Export the checked-in BreakwingG+ master at each target device density.
 # Requires ImageMagick 7. Run with bash scripts/build-launcher-icons.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,14 +10,19 @@ export_png() {
 }
 export_png 192 public/pwa-192x192.png
 export_png 180 public/apple-touch-icon.png
+# Keep the wing tips inside the PWA maskable icon's 80% safe circle.
+matte='#01014E'
+magick "$icon" -resize 368x368 -gravity center -background "$matte" -extent 512x512 \
+  -strip PNG24:public/pwa-maskable-512x512.png
 for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
   dir="android/app/src/main/res/mipmap-${spec%:*}"
   side=${spec#*:}
   frame=$((side * 9 / 4))
-  # Android's adaptive mask shows the inner 72dp of a 108dp foreground.
-  art=$((side * 11 / 8))
+  # Fit the wide crest inside the 66dp safe circle on the 108dp adaptive layer.
+  art=$((side * 59 / 48))
   export_png "$side" "$dir/ic_launcher.png"
-  magick "$icon" \( +clone -fill black -colorize 100 -fill white -draw 'circle 255.5,255.5 255.5,0' \) \
+  magick "$icon" -resize 452x452 -gravity center -background "$matte" -extent 512x512 \
+    \( +clone -fill black -colorize 100 -fill white -draw 'circle 255.5,255.5 255.5,0' \) \
     -alpha off -compose CopyOpacity -composite -resize "$side" -strip "PNG32:$dir/ic_launcher_round.png"
   magick "$icon" -resize "$art" -gravity center -background none -extent "${frame}x${frame}" \
     -strip "PNG32:$dir/ic_launcher_foreground.png"
